@@ -202,14 +202,14 @@ div > p {
 #review-button{
     padding: 0.5rem;
     max-width: 30vw;
-    bottom: 2.5rem;
+    bottom: 4rem;
     left: 1rem;
 }
 
 #pass-button{
     padding: 0.5rem;
     max-width: 30vw;
-    bottom: 2.5rem;
+    bottom: 4rem;
     right: 1rem;
 }
 
