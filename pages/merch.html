@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tAkE yoUr HeaRt</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/merch.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../img/phantom_thieves_logo.png">
+</head>
+<body>
+    <div class="content">
+        <button type="button" id="carrinho" aria-haspopup="dialog"><span id="carrinho-valor">Valor total: ¥0.00</span></button>
+        <div id="titulo">
+            <img src="../img/phantom_thieves_logo.png" alt="Logo Phantom Thieves" class="logo">
+            <div class="cabecalho">
+            <div class="fonte-a" style="transform: rotate(345deg);"><p style="transform: rotate(355deg);">M</p></div> 
+            <p class="fonte-b">E</p>
+            <div class="fonte-c" style="transform: rotate(10deg);"><p style="transform: rotate(10deg);">R</p></div>
+            <div class="fonte-c" style="transform: rotate(350deg);"><p style="transform: rotate(355deg);">C</p></div>
+            <div class="fonte-c" style="transform: rotate(5deg);"><p style="transform: rotate(5deg);">H</p></div>
+            <div class="fonte-c" style="transform: rotate(5deg);"><p style="transform: rotate(35deg);">!</p></div>
+            </div>
+        <img src="../img/phantom_thieves_logo.png" alt="Logo Phantom Thieves" class="logo">
+        </div>
+
+        <div id="estoque">
+        </div>
+        <a href="../index.html" class="voltar">
+                <div id="review-button">
+                <div id="white">
+                <p id="meet">Take me back to the start!</p>
+                <img src="../img/hud/botão-esquerdo.png" alt="Icone Esquerdo">    
+            </div>
+        </div>
+        </a>
+    </div>
+    <div class="background">
+        <div class="circle-pattern">
+            <div class="circle-pattern">
+                <div class="circle-pattern">
+                    <div class="circle-pattern">
+                        <div class="circle-pattern">
+                            <div class="circle-pattern">
+                                <div class="circle-pattern">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+            </div>    
+        </div>
+    </div>
+
+    <dialog id="carrinho-modal" aria-labelledby="carrinho-modal-titulo">
+        <div class="modal-conteudo">
+            <div class="modal-cabecalho">
+                <h2 id="carrinho-modal-titulo" class="fonte-a">Carrinho</h2>
+                <button type="button" id="fechar-carrinho" class="botao_remover" aria-label="Fechar carrinho"><span>X</span></button>
+            </div>
+            <ul id="carrinho-lista"></ul>
+            <div class="modal-rodape">
+                <p id="carrinho-total">Total: ¥0.00</p>
+                <div class="modal-acoes">
+                    <button type="button" id="remover-tudo" class="botao_remover"><span>REMOVER TUDO</span></button>
+                    <button type="button" id="comprar-tudo" class="botao_comprar"><span>COMPRAR TUDO</span></button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="../js/merch.js"></script>
+</body>
+</html>

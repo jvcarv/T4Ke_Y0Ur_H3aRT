@@ -1,0 +1,525 @@
+.content{
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 2.5rem;
+
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    --respiro-fim: 6rem; /* bottom room so the last cards clear the cart/back buttons */
+    padding: 2rem 0 var(--respiro-fim);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#titulo{
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: center;
+    gap: 1rem;
+}
+
+.logo{
+    max-width: 5rem;
+    max-height: 5rem;
+}
+
+#carrinho{
+    position: fixed;
+    top: 1rem;
+    right: 2rem; 
+    z-index: 10;
+
+    background-color: black;
+    color: white;
+
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+
+    padding: 0.75rem 1.5rem;
+    border: 0.25rem solid white;
+
+    cursor: pointer;
+
+    transform: rotate(-2deg) skewX(-10deg);
+    transition: transform 0.15s ease;
+}
+
+#carrinho > span{
+    display: inline-block;
+    transform: skewX(10deg);
+}
+
+#carrinho:focus-visible{
+    transform: rotate(-2deg) skewX(-10deg) scale(1.06);
+}
+
+/* BACK BUTTON: the link sticks to the bottom of the scrolling .content.
+   Sticky must sit on the link, a direct child of the scroller: on #review-button it is boxed in by the <a>.
+   The browser measures `bottom` from inside .content's bottom padding, so that padding is subtracted. */
+.voltar{
+    position: sticky;
+    bottom: calc(1rem - var(--respiro-fim));
+    z-index: 10;
+
+    align-self: flex-start;
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+#review-button{
+    position: static; /* style.css makes it absolute; here it flows inside the sticky link */
+}
+/* PRODUCT GRID */
+#estoque{
+    display: grid;
+    gap: 2.5rem 2rem;
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 80%;
+    margin-inline: auto;
+    padding: 1rem; 
+}
+
+
+.produto{
+    --skew: -6deg;
+    --tilt: -1.5deg;
+
+    position: relative;
+
+    background-color: black;
+    color: white;
+
+    border: 0.3rem solid white;
+    padding: 1.25rem 1rem;
+
+    transform: rotate(var(--tilt)) skewX(var(--skew));
+    transition: transform 0.2s ease;
+}
+
+.produto:nth-child(even){
+    --tilt: 1.5deg;
+}
+
+.produto-conteudo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+
+    height: 100%;
+    text-align: center;
+
+    transform: skewX(calc(var(--skew) * -1));
+}
+
+.produto-imagem{
+    width: 100%;
+    height: 6rem;
+    object-fit: contain;
+    margin-bottom: 0.4rem;
+}
+
+.produto-titulo{
+    font-size: 1.15rem;
+    font-weight: bold;
+    letter-spacing: 0.03em;
+}
+
+.produto-preco{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.produto-descricao{
+    flex-grow: 1; /* keeps every button on the card's bottom edge */
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+/* OUT OF STOCK */
+.produto.esgotado{
+    border-style: dashed;
+}
+
+.produto.esgotado .produto-conteudo{
+    position: relative;
+}
+
+.produto.esgotado .produto-imagem{
+    filter: grayscale(1) brightness(0.45);
+}
+
+.produto.esgotado .produto-titulo,
+.produto.esgotado .produto-preco,
+.produto.esgotado .produto-descricao{
+    opacity: 0.55;
+}
+
+.produto.esgotado .produto-preco{
+    text-decoration: line-through;
+}
+
+.selo-esgotado{
+    position: absolute;
+    top: 2rem;
+    left: 50%;
+
+    background-color: red;
+    color: white;
+    border: 0.25rem solid white;
+
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+
+    padding: 0.3rem 1rem;
+
+    transform: translateX(-50%) rotate(-12deg);
+}
+
+.produto.esgotado .botao_comprar:disabled{
+    background-color: black;
+    border-style: dashed;
+    opacity: 1;
+}
+
+/* BUTTONS: skewed box, upright label */
+.botao_comprar,
+.botao_remover{
+    font: inherit;
+    font-weight: bold;
+    color: inherit;
+
+    max-width: 100%;
+    cursor: pointer;
+
+    transform: skewX(-12deg);
+    transition: transform 0.15s ease;
+}
+
+.botao_comprar > span,
+.botao_remover > span{
+    display: inline-block;
+    transform: skewX(12deg);
+}
+
+.botao_comprar{
+    background-color: red;
+    border: 0.2rem solid white;
+    padding: 0.6rem 1rem;
+    letter-spacing: 0.05em;
+}
+
+.botao_remover{
+    background-color: black;
+    border: 0.15rem solid white;
+    padding: 0.4rem 0.8rem;
+}
+
+.botao_comprar:disabled,
+.botao_remover:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.botao_comprar:focus-visible,
+.botao_remover:focus-visible{
+    transform: skewX(-12deg) scale(1.06);
+}
+
+/* Hover only where a real pointer exists, so a tap does not leave a card "stuck" enlarged on phones */
+@media (hover: hover){
+    #carrinho:hover{
+        transform: rotate(-2deg) skewX(-10deg) scale(1.06);
+    }
+
+    .produto:hover{
+        z-index: 1;
+        transform: rotate(0deg) skewX(var(--skew)) scale(1.04);
+    }
+
+    .produto.esgotado:hover{
+        z-index: auto;
+        transform: rotate(var(--tilt)) skewX(var(--skew));
+    }
+
+    .botao_comprar:hover:not(:disabled),
+    .botao_remover:hover:not(:disabled){
+        transform: skewX(-12deg) scale(1.06);
+    }
+
+    .botao_remover:hover:not(:disabled){
+        background-color: red;
+    }
+}
+
+/* CART MODAL */
+#carrinho-modal{
+    --skew: -4deg;
+
+    width: min(34rem, 90vw);
+    max-height: 85dvh;
+    padding: 0;
+
+    background-color: black;
+    color: white;
+    border: 0.35rem solid white;
+
+    overflow: hidden;
+
+    transform: rotate(-1deg) skewX(var(--skew));
+}
+
+#carrinho-modal[open]{
+    display: flex;
+    flex-direction: column;
+}
+
+#carrinho-modal::backdrop{
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.modal-conteudo{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    min-height: 0;
+    padding: 1.5rem 2rem;
+
+    transform: skewX(calc(var(--skew) * -1));
+}
+
+.modal-cabecalho{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#carrinho-modal-titulo{
+    margin: 0;
+    transform: rotate(-3deg);
+}
+
+#carrinho-lista{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    min-height: 0;
+    margin: 0;
+    padding: 0.25rem;
+
+    list-style: none;
+    overflow-y: auto;
+}
+
+.carrinho-item{
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 0.5rem 0.75rem;
+    border: 0.15rem solid white;
+}
+
+.carrinho-item img{
+    width: 3.5rem;
+    height: 3rem;
+    object-fit: contain;
+}
+
+.carrinho-item-nome{
+    font-weight: bold;
+}
+
+.carrinho-item-detalhe{
+    font-size: 0.85rem;
+}
+
+.carrinho-vazio{
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.modal-rodape{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding-top: 1rem;
+    border-top: 0.2rem solid white;
+}
+
+.modal-acoes{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#carrinho-total{
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* TABLETS AND PHONES: the cart becomes a bar at the bottom, clear of the title */
+@media only screen and (max-width: 1024px){
+    #carrinho{
+        top: auto;
+        bottom: 1rem;
+        left: 0;
+        right: 0;
+
+        width: fit-content;
+        margin-inline: auto;
+    }
+}
+
+/* PHONES */
+@media only screen and (max-width: 600px){
+    .content{
+        gap: 1.5rem;
+        --respiro-fim: 5.5rem;
+        padding: 1rem 0 var(--respiro-fim);
+    }
+
+    #titulo{
+        gap: 0.4rem;
+    }
+
+    .voltar{
+        bottom: calc(4.5rem - var(--respiro-fim)); /* above the centered cart bar */
+    }
+
+    .logo{
+        max-width: 2.5rem;
+        max-height: 2.5rem;
+    }
+
+    #carrinho{
+        font-size: 1rem;
+        padding: 0.6rem 1.25rem;
+        border-width: 0.2rem;
+    }
+
+    #estoque{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 0.9rem;
+
+        width: 94%;
+        padding: 0.5rem;
+    }
+
+    .produto{
+        --skew: -3deg;
+        --tilt: -1deg;
+
+        border-width: 0.2rem;
+        padding: 0.75rem 0.5rem;
+    }
+
+    .produto:nth-child(even){
+        --tilt: 1deg;
+    }
+
+    .produto-conteudo{
+        gap: 0.4rem;
+    }
+
+    .produto-imagem{
+        height: 4rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .selo-esgotado{
+        top: 1.2rem;
+        font-size: 0.85rem;
+        border-width: 0.15rem;
+        padding: 0.2rem 0.5rem;
+    }
+
+    .produto-titulo{
+        font-size: 0.85rem;
+    }
+
+    .produto-preco{
+        font-size: 1.05rem;
+    }
+
+    .produto-descricao{
+        font-size: 0.7rem;
+        line-height: 1.3;
+    }
+
+    .botao_comprar{
+        font-size: 0.65rem;
+        padding: 0.5rem 0.4rem;
+        border-width: 0.15rem;
+    }
+
+    #carrinho-modal{
+        --skew: -2deg;
+
+        width: 92vw;
+        border-width: 0.25rem;
+    }
+
+    .modal-conteudo{
+        gap: 1rem;
+        padding: 1rem 1.1rem;
+    }
+
+    .carrinho-item{
+        grid-template-columns: 2.5rem 1fr auto;
+        gap: 0.5rem;
+        padding: 0.4rem 0.5rem;
+    }
+
+    .carrinho-item img{
+        width: 2.5rem;
+        height: 2.2rem;
+    }
+
+    .carrinho-item-nome{
+        font-size: 0.85rem;
+    }
+
+    .carrinho-item-detalhe{
+        font-size: 0.75rem;
+    }
+
+    .botao_remover{
+        font-size: 0.7rem;
+        padding: 0.35rem 0.5rem;
+    }
+
+    #carrinho-total{
+        font-size: 1.1rem;
+    }
+
+    .modal-rodape .botao_comprar{
+        font-size: 0.85rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .modal-rodape .botao_remover{
+        font-size: 0.8rem;
+        padding: 0.55rem 0.8rem;
+    }
+}
