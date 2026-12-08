@@ -68,6 +68,42 @@ body {
 }
 
 
+/* AUTHOR CREDIT */
+.autor {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    margin: 0rem;
+
+    padding: 0.3rem 0.7rem;
+    background-color: black;
+    border: 2px solid white;
+    transform: rotate(-3deg);
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 100;
+    font-size: 0.9rem;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+    color: white;
+}
+
+.autor-presents {
+    color: #ff1112;
+    font-style: italic;
+    text-transform: lowercase;
+}
+
+@media only screen and (max-width: 600px) {
+    .autor {
+        top: 0.6rem;
+        left: 0.6rem;
+        padding: 0.2rem 0.4rem;
+        border-width: 1px;
+        font-size: 0.65rem;
+    }
+}
+
 /* LOGO */
 .logo {
     width: 25vw;

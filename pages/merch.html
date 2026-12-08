@@ -72,6 +72,55 @@
         </div>
     </dialog>
 
+    <dialog id="produto-modal" aria-labelledby="produto-modal-titulo">
+        <div class="modal-conteudo produto-modal-conteudo">
+            <div class="modal-cabecalho">
+                <h2 id="produto-modal-titulo" class="produto-modal-titulo"></h2>
+                <button type="button" id="fechar-produto" class="botao_remover" aria-label="Fechar detalhes do produto"><span>X</span></button>
+            </div>
+
+            <div class="produto-modal-corpo">
+                <dl class="produto-modal-info">
+                    <div>
+                        <dt>PREÇO:</dt>
+                        <dd id="produto-modal-preco"></dd>
+                    </div>
+                    <div>
+                        <dt>DESCRIÇÃO:</dt>
+                        <dd id="produto-modal-descricao"></dd>
+                    </div>
+                    <div>
+                        <dt>QUANTIDADE EM ESTOQUE:</dt>
+                        <dd id="produto-modal-estoque"></dd>
+                    </div>
+                </dl>
+                <div class="produto-modal-vitrine">
+                    <img id="produto-modal-imagem" src="" alt="">
+                    <p id="produto-modal-selo" class="selo-esgotado" hidden>ESGOTADO</p>
+                </div>
+            </div>
+
+            <div class="cartao-visita">
+                <p class="cartao-rotulo">CARTÃO DE VISITA</p>
+                <p id="produto-modal-mensagem" class="cartao-mensagem"></p>
+                <p class="cartao-assinatura">
+                    — Phantom Thieves of Hearts
+                    <img src="../img/phantom_thieves_logo.png" alt="">
+                </p>
+            </div>
+
+            <div class="produto-modal-acoes">
+                <p id="produto-modal-no-carrinho"></p>
+                <button type="button" id="produto-modal-comprar" class="botao_comprar"><span>ADICIONAR AO CARRINHO</span></button>
+            </div>
+
+            <div class="produto-modal-arsenal">
+                <p class="arsenal-rotulo">CONFIRA O ARSENAL</p>
+                <ul id="produto-modal-arsenal-lista"></ul>
+            </div>
+        </div>
+    </dialog>
+
     <script src="../js/merch.js"></script>
 </body>
 </html>

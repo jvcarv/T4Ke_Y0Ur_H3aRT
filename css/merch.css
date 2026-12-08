@@ -263,8 +263,9 @@
     }
 }
 
-/* CART MODAL */
-#carrinho-modal{
+/* MODALS: cart and product details share the frame */
+#carrinho-modal,
+#produto-modal{
     --skew: -4deg;
 
     width: min(34rem, 90vw);
@@ -280,12 +281,14 @@
     transform: rotate(-1deg) skewX(var(--skew));
 }
 
-#carrinho-modal[open]{
+#carrinho-modal[open],
+#produto-modal[open]{
     display: flex;
     flex-direction: column;
 }
 
-#carrinho-modal::backdrop{
+#carrinho-modal::backdrop,
+#produto-modal::backdrop{
     background-color: rgba(0, 0, 0, 0.75);
 }
 
@@ -376,6 +379,265 @@
     margin: 0;
     font-size: 1.3rem;
     font-weight: bold;
+}
+
+/* PRODUCT CARD: opens the details modal */
+.produto{
+    cursor: pointer;
+}
+
+.produto-abrir{
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* PRODUCT MODAL */
+#produto-modal{
+    width: min(52rem, 92vw);
+    max-height: 90dvh;
+}
+
+.produto-modal-conteudo{
+    overflow-y: auto;
+}
+
+/* same look as the author credit on the home page */
+.produto-modal-titulo{
+    margin: 0;
+    padding: 0.3rem 0.9rem;
+
+    background-color: black;
+    border: 2px solid white;
+    transform: rotate(-3deg);
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 100;
+    font-size: 1.6rem;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+    color: white;
+}
+
+.produto-modal-corpo{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.produto-modal-info{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    margin: 0;
+}
+
+.produto-modal-info dt,
+.produto-modal-info dd{
+    display: inline;
+    margin: 0;
+}
+
+.produto-modal-info dt{
+    font-family: 'Anton', sans-serif;
+    font-weight: 100;
+    letter-spacing: 0.05rem;
+    color: #ff1112;
+}
+
+.produto-modal-info dd{
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+#produto-modal-preco{
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* a small copy of the site's red rings behind the item */
+.produto-modal-vitrine{
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(100%, 18rem);
+    justify-self: center;
+    aspect-ratio: 1;
+    border: 0.25rem solid white;
+    background: repeating-radial-gradient(circle, #ff1112 0 1.5rem, black 1.5rem 3rem);
+
+    transform: rotate(2deg);
+}
+
+#produto-modal-imagem{
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    filter: drop-shadow(0.4rem 0.4rem 0 black);
+}
+
+#produto-modal.esgotado #produto-modal-imagem{
+    filter: grayscale(1) brightness(0.45);
+}
+
+#produto-modal.esgotado #produto-modal-preco{
+    text-decoration: line-through;
+}
+
+.produto-modal-vitrine .selo-esgotado{
+    top: 42%;
+    margin: 0;
+}
+
+/* CALLING CARD */
+.cartao-visita{
+    position: relative;
+
+    margin-top: 1rem;
+    padding: 1.6rem 1.5rem 1rem;
+
+    background-color: white;
+    color: black;
+    border-left: 0.7rem solid #ff1112;
+
+    transform: rotate(-1deg) skewX(-4deg);
+}
+
+.cartao-visita > p{
+    margin: 0;
+}
+
+.cartao-rotulo{
+    position: absolute;
+    top: -0.9rem;
+    left: 1rem;
+
+    padding: 0.2rem 0.7rem;
+    background-color: #ff1112;
+    color: white;
+    border: 2px solid black;
+    transform: rotate(-3deg);
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 100;
+    letter-spacing: 0.05rem;
+}
+
+.cartao-mensagem{
+    font-size: 1.15rem;
+    font-weight: bold;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.cartao-visita > .cartao-assinatura{
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+
+    margin-top: 0.6rem;
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 100;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.cartao-assinatura img{
+    height: 1.8rem;
+    width: auto;
+}
+
+/* ACTIONS */
+.produto-modal-acoes{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding-top: 1rem;
+    border-top: 0.2rem solid white;
+}
+
+#produto-modal-no-carrinho{
+    margin: 0;
+    font-family: 'Anton', sans-serif;
+    font-weight: 100;
+    font-size: 1.1rem;
+    letter-spacing: 0.05rem;
+}
+
+/* ARSENAL: every product, to jump between them */
+.arsenal-rotulo{
+    margin: 0 0 0.6rem;
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 100;
+    letter-spacing: 0.05rem;
+    color: #ff1112;
+}
+
+#produto-modal-arsenal-lista{
+    display: flex;
+    gap: 0.75rem;
+
+    margin: 0;
+    padding: 0.5rem 0.5rem 0.75rem;
+
+    list-style: none;
+    overflow-x: auto;
+}
+
+.arsenal-item{
+    flex-shrink: 0;
+
+    width: 4rem;
+    height: 4rem;
+    padding: 0.35rem;
+
+    background-color: black;
+    border: 0.15rem solid white;
+
+    cursor: pointer;
+
+    transform: skewX(-8deg);
+    transition: transform 0.15s ease;
+}
+
+.arsenal-item img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    transform: skewX(8deg);
+}
+
+.arsenal-item[aria-current="true"]{
+    background-color: #ff1112;
+}
+
+.arsenal-item.esgotado img{
+    filter: grayscale(1) brightness(0.45);
+}
+
+.arsenal-item:focus-visible{
+    transform: skewX(-8deg) scale(1.1);
+}
+
+@media (hover: hover){
+    .arsenal-item:hover{
+        transform: skewX(-8deg) scale(1.1);
+    }
 }
 
 /* TABLETS AND PHONES: the cart becomes a bar at the bottom, clear of the title */
@@ -473,7 +735,8 @@
         border-width: 0.15rem;
     }
 
-    #carrinho-modal{
+    #carrinho-modal,
+    #produto-modal{
         --skew: -2deg;
 
         width: 92vw;
@@ -521,5 +784,59 @@
     .modal-rodape .botao_remover{
         font-size: 0.8rem;
         padding: 0.55rem 0.8rem;
+    }
+}
+
+/* PHONES: product modal stacks, image first */
+@media only screen and (max-width: 600px){
+    .produto-modal-titulo{
+        font-size: 1.1rem;
+        padding: 0.2rem 0.6rem;
+    }
+
+    .produto-modal-corpo{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .produto-modal-vitrine{
+        order: -1;
+        width: min(14rem, 70%);
+        justify-self: center;
+        background: repeating-radial-gradient(circle, #ff1112 0 1rem, black 1rem 2rem);
+    }
+
+    .produto-modal-info{
+        gap: 0.6rem;
+    }
+
+    .produto-modal-info dd{
+        font-size: 0.9rem;
+    }
+
+    #produto-modal-preco{
+        font-size: 1.4rem;
+    }
+
+    .cartao-visita{
+        padding: 1.3rem 1rem 0.8rem;
+        border-left-width: 0.45rem;
+    }
+
+    .cartao-rotulo{
+        font-size: 0.8rem;
+    }
+
+    .cartao-mensagem{
+        font-size: 0.95rem;
+    }
+
+    #produto-modal-no-carrinho{
+        font-size: 0.95rem;
+    }
+
+    .arsenal-item{
+        width: 3.2rem;
+        height: 3.2rem;
     }
 }
